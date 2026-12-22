@@ -269,7 +269,19 @@ jobs:
           Z2hsaWdodCI+IzMzRkZGRkZGPC9pdGVtPlxuJykKc3ViKFQrJ1RoZW1lTWFuYWdlci5rdCcsJ1Ro
           ZW1lLkxpZ2h0LFxuICAgICAgICAgICAgICAgIFRoZW1lLkRhcmsgLT4gUi5zdHlsZS5Ob3JtYWxU
           aGVtZScsJ1RoZW1lLkxpZ2h0IC0+IFIuc3R5bGUuTm9ybWFsVGhlbWVcbiAgICAgICAgICAgICAg
-          ICBUaGVtZS5EYXJrIC0+IFIuc3R5bGUuT2xlZFRoZW1lJykK
+          ICBUaGVtZS5EYXJrIC0+IFIuc3R5bGUuT2xlZFRoZW1lJykKIyBWZXJzaW9uIG9wdGltaXphZGE6
+          IGlkZW50aWZpY2Fkb3IgcHJvcGlvIChubyBjaG9jYSBjb24gRmlyZWZveCkgeSB0ZW1hIE9MRUQg
+          ZGlzcG9uaWJsZQpmPXJvb3QvJ2Zlbml4L2FwcC9idWlsZC5ncmFkbGUnOyBzPWYucmVhZF90ZXh0
+          KCkKYT1zLmluZGV4KCcgICAgICAgIHJlbGVhc2UgcmVsZWFzZVRlbXBsYXRlID4+IHsnKTsgYj1z
+          LmluZGV4KCcgICAgICAgIGJlbmNobWFyayByZWxlYXNlVGVtcGxhdGUgPj4geycpCnI9c1thOmJd
+          CmFzc2VydCAnYXBwbGljYXRpb25JZFN1ZmZpeCAiLmZpcmVmb3giJyBpbiByCnI9ci5yZXBsYWNl
+          KCdhcHBsaWNhdGlvbklkU3VmZml4ICIuZmlyZWZveCInLCdhcHBsaWNhdGlvbklkU3VmZml4ICIu
+          ZmlyZWZveF9ibGFjayInKQpyPXJlLnN1YihyJ1xuXHMqInNoYXJlZFVzZXJJZCI6ICJvcmdcLm1v
+          emlsbGFcLmZpcmVmb3hcLnNoYXJlZElEIiwnLCcnLHIpCmYud3JpdGVfdGV4dChzWzphXStyK3Nb
+          YjpdKQpmPXJvb3QvJ2Zlbml4L2FwcC9uaW1idXMuZm1sLnlhbWwnOyBzPWYucmVhZF90ZXh0KCkK
+          cyxuPXJlLnN1Ym4ocicoXG4gIG9sZWQtdGhlbWU6XG4oPzogICAgLipcbnxcbikqPyAgICAgICAg
+          ZGVmYXVsdDogKWZhbHNlJyxyJ1xnPDE+dHJ1ZScscyk7IGFzc2VydCBuPT0xCmYud3JpdGVfdGV4
+          dChzKQo=
           FIN
           python3 ../gris.py
 
@@ -283,7 +295,7 @@ jobs:
         working-directory: firefox
         run: |
           ./mach build
-          ./mach gradle fenix:assembleDebug
+          ./mach gradle fenix:assembleRelease
 
       - name: Recoger APK
         run: |
