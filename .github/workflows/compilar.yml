@@ -223,26 +223,30 @@ jobs:
           FIN
           git apply ../tema.patch
 
-      - name: Preparar herramientas
+      - name: Todo en blanco y negro
         working-directory: firefox
         run: |
-          printf '%s\n' 'ac_add_options --enable-project=mobile/android' 'ac_add_options --target=aarch64' 'ac_add_options --enable-artifact-builds' > mozconfig
-          ./mach --no-interactive bootstrap --application-choice mobile_android_artifact_mode
-
-      - name: Compilar
-        working-directory: firefox
-        run: |
-          ./mach build
-          ./mach gradle fenix:assembleDebug
-
-      - name: Recoger APK
-        run: |
-          mkdir apk
-          find firefox -path '*outputs/apk*' -name '*arm64*.apk' ! -name '*androidTest*' -exec cp {} apk/ \;
-          ls -lh apk
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: firefox-monocromatico
-          path: apk/*.apk
-          if-no-files-found: error
+          base64 -d > ../gris.py <<'FIN'
+          aW1wb3J0IHJlLGNvbG9yc3lzLHBhdGhsaWIKcm9vdD1wYXRobGliLlBhdGgoJ21vYmlsZS9hbmRy
+          b2lkJykKZGVmIGdyYXkoaCk6CiAgICByZ2I9W2ludChoW2k6aSsyXSwxNikgZm9yIGkgaW4gKDAs
+          Miw0KV0KICAgIGh1ZSxzLHY9Y29sb3JzeXMucmdiX3RvX2hzdigqW3gvMjU1IGZvciB4IGluIHJn
+          Yl0pCiAgICBpZiBzPDAuMDggb3Igbm90IDE4MDw9aHVlKjM2MDw9MzQ1OiByZXR1cm4gTm9uZQog
+          ICAgcmV0dXJuICclMDJYJyVyb3VuZCguMjEyNipyZ2JbMF0rLjcxNTIqcmdiWzFdKy4wNzIyKnJn
+          YlsyXSkqMwpkZWYgeG1sKG0pOgogICAgaD1tWzFdOyBhPScnCiAgICBpZiBsZW4oaCkgaW4gKDMs
+          NCk6IGg9Jycuam9pbihjKjIgZm9yIGMgaW4gaCkKICAgIGlmIGxlbihoKT09ODogYSxoPWhbOjJd
+          LGhbMjpdCiAgICBnPWdyYXkoaCkKICAgIHJldHVybiAnIycrYStnIGlmIGcgZWxzZSBtWzBdCmRl
+          ZiBrdChtKToKICAgIGlmIG1bMV0gaXMgTm9uZToKICAgICAgICB0PW1bMF1bMTotMV07IGc9Z3Jh
+          eSh0Wy02Ol0pOyByZXR1cm4gJyInK3RbOi02XStnKyciJyBpZiBnIGVsc2UgbVswXQogICAgZz1n
+          cmF5KG1bMl0pOyByZXR1cm4gJzB4JyttWzFdK2cgaWYgZyBlbHNlIG1bMF0Kc2tpcD0oJ2xhdW5j
+          aGVyJywnd2FsbHBhcGVyJywnbG9nbycsJ3Rlc3QnLCdUZXN0JywnL2J1aWxkLycpCmZvciBmIGlu
+          IHJvb3Qucmdsb2IoJyonKToKICAgIHA9Zi5hc19wb3NpeCgpCiAgICBpZiBub3QgZi5pc19maWxl
+          KCkgb3IgYW55KHggaW4gcCBmb3IgeCBpbiBza2lwKTogY29udGludWUKICAgIGlmIGYuc3VmZml4
+          PT0nLnhtbCcgYW5kICcvc3JjL21haW4vcmVzLycgaW4gcDogcngsZm49cicjKFswLTlhLWZBLUZd
+          ezh9fFswLTlhLWZBLUZdezZ9fFswLTlhLWZBLUZdezMsNH0pXGInLHhtbAogICAgZWxpZiBmLnN1
+          ZmZpeD09Jy5rdCcgYW5kICcvc3JjL21haW4vJyBpbiBwOiByeCxmbj1yJzB4KFswLTlhLWZBLUZd
+          ezJ9KShbMC05YS1mQS1GXXs2fSlcYnwiIyg/OlswLTlhLWZBLUZdezJ9KT9bMC05YS1mQS1GXXs2
+          fSInLGt0CiAgICBlbHNlOiBjb250aW51ZQogICAgcz1mLnJlYWRfdGV4dCgpOyBuPXJlLnN1Yihy
+          eCxmbixzKQogICAgaWYgbiE9czogZi53cml0ZV90ZXh0KG4pCmRlZiBzdWIocGF0aCxvbGQsbmV3
+          KToKICAgIGY9cm9vdC9wYXRoOyBzPWYucmVhZF90ZXh0KCk7IGFzc2VydCBvbGQgaW4gcywocGF0
+          aCxvbGQpOyBmLndyaXRlX3RleHQocy5yZXBsYWNlKG9sZCxuZXcpKQpUPSdmZW5peC9hcHAvc3Jj
+          L21haW4vamF2YS9vcmcvbW96aWxsYS9mZW5peC90aGVtZS8nCiMgT3NjdXJvIHkgcHJ
