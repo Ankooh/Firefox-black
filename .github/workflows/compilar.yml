@@ -281,7 +281,11 @@ jobs:
           YjpdKQpmPXJvb3QvJ2Zlbml4L2FwcC9uaW1idXMuZm1sLnlhbWwnOyBzPWYucmVhZF90ZXh0KCkK
           cyxuPXJlLnN1Ym4ocicoXG4gIG9sZWQtdGhlbWU6XG4oPzogICAgLipcbnxcbikqPyAgICAgICAg
           ZGVmYXVsdDogKWZhbHNlJyxyJ1xnPDE+dHJ1ZScscyk7IGFzc2VydCBuPT0xCmYud3JpdGVfdGV4
-          dChzKQo=
+          dChzKQojIFF1aXRhciBzaGFyZWRVc2VySWQgZGVsIG1hbmlmaWVzdG8gZGUgbGEgdmVyc2lvbiBv
+          cHRpbWl6YWRhCmY9cm9vdC8nZmVuaXgvYXBwL3NyYy9yZWxlYXNlL0FuZHJvaWRNYW5pZmVzdC54
+          bWwnOyBzPWYucmVhZF90ZXh0KCkKcyxuPXJlLnN1Ym4ocidcblxzKmFuZHJvaWQ6c2hhcmVkKD86
+          VXNlcklkfFVzZXJNYXhTZGtWZXJzaW9uKT0iW14iXSoiJywnJyxzKTsgYXNzZXJ0IG49PTIKZi53
+          cml0ZV90ZXh0KHMpCg==
           FIN
           python3 ../gris.py
 
