@@ -249,4 +249,50 @@ jobs:
           eCxmbixzKQogICAgaWYgbiE9czogZi53cml0ZV90ZXh0KG4pCmRlZiBzdWIocGF0aCxvbGQsbmV3
           KToKICAgIGY9cm9vdC9wYXRoOyBzPWYucmVhZF90ZXh0KCk7IGFzc2VydCBvbGQgaW4gcywocGF0
           aCxvbGQpOyBmLndyaXRlX3RleHQocy5yZXBsYWNlKG9sZCxuZXcpKQpUPSdmZW5peC9hcHAvc3Jj
-          L21haW4vamF2YS9vcmcvbW96aWxsYS9mZW5peC90aGVtZS8nCiMgT3NjdXJvIHkgcHJ
+          L21haW4vamF2YS9vcmcvbW96aWxsYS9mZW5peC90aGVtZS8nCiMgT3NjdXJvIHkgcHJpdmFkbyB1
+          c2FuIGxvcyBjb2xvcmVzIE9MRUQKZm9yIGEsYiBpbiBbKCdkYXJrQ29sb3JQYWxldHRlJywnb2xl
+          ZENvbG9yUGFsZXR0ZScpLCgncHJpdmF0ZUNvbG9yUGFsZXR0ZScsJ29sZWRDb2xvclBhbGV0dGUn
+          KSwoJ2Fjb3JuRGFya0NvbG9yU2NoZW1lKCknLCdhY29ybk9sZWRDb2xvclNjaGVtZSgpJyksKCdh
+          Y29yblByaXZhdGVDb2xvclNjaGVtZSgpJywnYWNvcm5PbGVkQ29sb3JTY2hlbWUoKScpLCgnZGFy
+          a0Fjb3JuR3JhZGllbnRTY2hlbWUnLCdvbGVkQWNvcm5HcmFkaWVudFNjaGVtZScpLCgncHJpdmF0
+          ZUFjb3JuR3JhZGllbnRTY2hlbWUnLCdvbGVkQWNvcm5HcmFkaWVudFNjaGVtZScpXToKICAgIGZv
+          ciB0IGluICgnRGFyaycsJ1ByaXZhdGUnKToKICAgICAgICBmPXJvb3QvKFQrJ0ZpcmVmb3hUaGVt
+          ZS5rdCcpOyBzPWYucmVhZF90ZXh0KCk7IGYud3JpdGVfdGV4dChzLnJlcGxhY2UoZidUaGVtZS57
+          dH0gLT4ge2F9JyxmJ1RoZW1lLnt0fSAtPiB7Yn0nKSkKc3ViKFQrJ1RoZW1lTWFuYWdlci5rdCcs
+          J1Iuc3R5bGUuUHJpdmF0ZVRoZW1lJywnUi5zdHlsZS5PbGVkVGhlbWUnKQpzdWIoJ2Zlbml4L2Fw
+          cC9zcmMvbWFpbi9yZXMvdmFsdWVzL3N0eWxlcy54bWwnLCc8c3R5bGUgbmFtZT0iT2xlZFRoZW1l
+          QmFzZSIgcGFyZW50PSJOb3JtYWxUaGVtZUJhc2UiPlxuJywnPHN0eWxlIG5hbWU9Ik9sZWRUaGVt
+          ZUJhc2UiIHBhcmVudD0iTm9ybWFsVGhlbWVCYXNlIj5cbiAgICAgICAgPGl0ZW0gbmFtZT0iY29s
+          b3JDb250cm9sQWN0aXZhdGVkIj5AYW5kcm9pZDpjb2xvci93aGl0ZTwvaXRlbT5cbiAgICAgICAg
+          PGl0ZW0gbmFtZT0iYW5kcm9pZDpjb2xvckNvbnRyb2xBY3RpdmF0ZWQiPkBhbmRyb2lkOmNvbG9y
+          L3doaXRlPC9pdGVtPlxuICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOmNvbG9yQ29udHJvbEhp
+          Z2hsaWdodCI+IzMzRkZGRkZGPC9pdGVtPlxuJykKc3ViKFQrJ1RoZW1lTWFuYWdlci5rdCcsJ1Ro
+          ZW1lLkxpZ2h0LFxuICAgICAgICAgICAgICAgIFRoZW1lLkRhcmsgLT4gUi5zdHlsZS5Ob3JtYWxU
+          aGVtZScsJ1RoZW1lLkxpZ2h0IC0+IFIuc3R5bGUuTm9ybWFsVGhlbWVcbiAgICAgICAgICAgICAg
+          ICBUaGVtZS5EYXJrIC0+IFIuc3R5bGUuT2xlZFRoZW1lJykK
+          FIN
+          python3 ../gris.py
+
+      - name: Preparar herramientas
+        working-directory: firefox
+        run: |
+          printf '%s\n' 'ac_add_options --enable-project=mobile/android' 'ac_add_options --target=aarch64' 'ac_add_options --enable-artifact-builds' > mozconfig
+          ./mach --no-interactive bootstrap --application-choice mobile_android_artifact_mode
+
+      - name: Compilar
+        working-directory: firefox
+        run: |
+          ./mach build
+          ./mach gradle fenix:assembleDebug
+
+      - name: Recoger APK
+        run: |
+          mkdir apk
+          find firefox -path '*outputs/apk*' -name '*arm64*.apk' ! -name '*androidTest*' -exec cp {} apk/ \;
+          ls -lh apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firefox-monocromatico
+          path: apk/*.apk
+          if-no-files-found: error
